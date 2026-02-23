@@ -1,0 +1,21 @@
+-- AUTOGRAB POR TOQUE (manual)
+local grabbing = false
+local mouse = player:GetMouse()
+
+grabBtn.MouseButton1Click:Connect(function()
+    grabbing = not grabbing
+    grabBtn.Text = grabbing and "🟢 Autograb: TOCAR ACTIVADO" or "🧲 Autograb (tocar)"
+end)
+
+mouse.Button1Down:Connect(function()
+    if not grabbing then return end
+
+    local target = mouse.Target
+    if target and target.Parent then
+        local tool = target.Parent:FindFirstChildOfClass("Tool")
+        if tool and tool:FindFirstChild("Handle") then
+            firetouchinterest(hrp, tool.Handle, 0)
+            firetouchinterest(hrp, tool.Handle, 1)
+        end
+    end
+end)
